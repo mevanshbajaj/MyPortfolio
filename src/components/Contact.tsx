@@ -77,11 +77,7 @@ export default function Contact() {
                 <ContactForm />
               </div>
 
-<<<<<<< HEAD
-              <ul className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-3">
-=======
               <ul className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-3">
->>>>>>> 2ce190a (responsive)
                 <li>
                   <a href={`mailto:${profile.email}`} className={cardClass}>
                     <span className="flex min-w-0 items-center gap-3">
