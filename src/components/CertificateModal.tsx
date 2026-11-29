@@ -14,11 +14,11 @@ export default function CertificateModal({ file, onClose }: { file: CertificateF
   return (
     <Modal labelledBy={titleId} onClose={onClose} initialFocus={closeRef} className="max-w-lg rounded-t-2xl sm:rounded-2xl">
       <div className="flex items-start justify-between gap-4 border-b border-line p-5">
-        <div className="flex items-start gap-3">
+        <div className="flex min-w-0 items-start gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line-strong bg-surface2 text-accent">
             <AwardIcon className="h-5 w-5" />
           </span>
-          <h3 id={titleId} className="text-lg font-semibold leading-snug text-ink">
+          <h3 id={titleId} className="min-w-0 break-words text-lg font-semibold leading-snug text-ink">
             {file.title}
           </h3>
         </div>
@@ -35,7 +35,7 @@ export default function CertificateModal({ file, onClose }: { file: CertificateF
       <div className="p-5">
         <dl className="divide-y divide-line">
           {rows.map(([term, value]) => (
-            <div key={term} className="grid grid-cols-[5rem_1fr] gap-3 py-2.5 text-sm">
+            <div key={term} className="grid grid-cols-[min(25%,5rem)_minmax(0,1fr)] gap-3 py-2.5 text-sm">
               <dt className="text-faint">{term}</dt>
               <dd className="break-words text-ink">{value}</dd>
             </div>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
+import { createPortal } from 'react-dom';
 import { EASE } from '../lib/motion';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -18,6 +19,7 @@ interface ModalProps {
 
 /** Accessible modal shell: focus trap, Escape to close, scroll lock, focus restore, animated entrance. */
 export default function Modal({ labelledBy, onClose, children, placement = 'center', className = '', initialFocus }: ModalProps) {
+  const overlayRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -27,8 +29,20 @@ export default function Modal({ labelledBy, onClose, children, placement = 'cent
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
+    // The software keyboard can resize the visible area independently of the layout viewport.
+    const viewport = window.visualViewport;
+    const fitViewport = () => {
+      const overlay = overlayRef.current;
+      if (!overlay || !viewport) return;
+      overlay.style.height = viewport.scale === 1 ? `${viewport.height}px` : '';
+      overlay.style.top = viewport.scale === 1 ? `${viewport.offsetTop}px` : '';
+    };
+    fitViewport();
+    viewport?.addEventListener('resize', fitViewport);
+    viewport?.addEventListener('scroll', fitViewport);
+
     const target = initialFocus?.current ?? dialogRef.current?.querySelector<HTMLElement>(FOCUSABLE) ?? dialogRef.current;
-    target?.focus();
+    target?.focus({ preventScroll: true });
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -52,6 +66,8 @@ export default function Modal({ labelledBy, onClose, children, placement = 'cent
 
     document.addEventListener('keydown', onKeyDown);
     return () => {
+      viewport?.removeEventListener('resize', fitViewport);
+      viewport?.removeEventListener('scroll', fitViewport);
       document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = previousOverflow;
       previouslyFocused?.focus();
@@ -59,11 +75,12 @@ export default function Modal({ labelledBy, onClose, children, placement = 'cent
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const align = placement === 'top' ? 'items-start justify-center p-4 pt-[12svh] sm:p-6 sm:pt-[14svh]' : 'items-end justify-center sm:items-center sm:p-6';
+  const align = placement === 'top' ? 'items-start p-3 pt-[min(12svh,5rem)] sm:px-6' : 'items-end pt-3 sm:items-center sm:p-4';
 
-  return (
+  return createPortal(
     <motion.div
-      className={`fixed inset-0 z-[80] flex ${align}`}
+      ref={overlayRef}
+      className={`fixed inset-x-0 top-0 z-[80] flex h-full justify-center ${align}`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -80,10 +97,11 @@ export default function Modal({ labelledBy, onClose, children, placement = 'cent
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 16, scale: 0.98 }}
         transition={{ duration: 0.22, ease: EASE }}
-        className={`relative z-10 flex w-full flex-col overflow-hidden border border-line-strong bg-surface shadow-2xl ${className}`}
+        className={`relative z-10 flex max-h-full min-w-0 w-full flex-col overflow-y-auto overscroll-contain border border-line-strong bg-surface shadow-2xl ${className}`}
       >
         {children}
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body,
   );
 }

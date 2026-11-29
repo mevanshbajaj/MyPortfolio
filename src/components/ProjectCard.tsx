@@ -81,7 +81,7 @@ export default function ProjectCard({ project, index, onOpen }: ProjectCardProps
           </div>
 
           <div
-            className={`flex items-center border-t border-line bg-surface2/60 p-6 sm:p-8 lg:border-t-0 ${
+            className={`flex items-center border-t border-line bg-surface2/60 p-3 min-[400px]:p-6 sm:p-8 lg:border-t-0 ${
               reversed ? 'lg:order-1 lg:border-r' : 'lg:border-l'
             }`}
           >

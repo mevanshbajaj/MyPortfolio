@@ -42,7 +42,7 @@ export default function ProjectModal({ project, number, onClose }: ProjectModalP
   const { caseStudy } = project;
 
   return (
-    <Modal labelledBy={titleId} onClose={onClose} initialFocus={closeRef} className="max-h-[92svh] max-w-4xl rounded-t-2xl sm:rounded-2xl">
+    <Modal labelledBy={titleId} onClose={onClose} initialFocus={closeRef} className="project-dialog max-w-4xl rounded-t-2xl sm:rounded-2xl">
       <div className="flex items-start justify-between gap-4 border-b border-line p-5 sm:p-6">
         <div>
           <div className="flex items-center gap-3 font-mono text-xs">
@@ -66,7 +66,11 @@ export default function ProjectModal({ project, number, onClose }: ProjectModalP
         </button>
       </div>
 
+<<<<<<< HEAD
       <div className="overflow-y-auto p-5 sm:p-6">
+=======
+      <div className="project-dialog-body p-5 sm:p-6">
+>>>>>>> 2ce190a (responsive)
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
           <div>
             <Block title="The problem">

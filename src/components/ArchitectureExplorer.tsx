@@ -11,16 +11,16 @@ export default function ArchitectureExplorer({ nodes, name }: { nodes: Architect
 
   return (
     <div className="rounded-xl border border-line bg-surface2/50 p-4 sm:p-5">
-      <ol aria-label={`${name} architecture components`} className="flex flex-col gap-2 sm:flex-row sm:items-stretch sm:gap-0">
+      <ol aria-label={`${name} architecture components`} className="flex flex-col gap-2 min-[900px]:flex-row min-[900px]:items-stretch min-[900px]:gap-0">
         {nodes.map((node, i) => {
           const selected = node.id === active.id;
           return (
-            <li key={node.id} className="flex min-w-0 flex-1 flex-col items-stretch sm:flex-row sm:items-center">
+            <li key={node.id} className="flex min-w-0 flex-1 flex-col items-stretch min-[900px]:flex-row min-[900px]:items-center">
               <button
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setActiveId(node.id)}
-                className={`relative flex-1 rounded-lg border px-3 py-2.5 text-left transition-colors duration-150 ${
+                className={`relative min-w-0 flex-1 [overflow-wrap:anywhere] rounded-lg border px-3 py-2.5 text-left transition-colors duration-150 ${
                   selected ? 'border-accent/60 bg-accent/[0.08]' : 'border-line bg-surface hover:border-line-strong'
                 }`}
               >
@@ -28,9 +28,9 @@ export default function ArchitectureExplorer({ nodes, name }: { nodes: Architect
                 <span className="mt-0.5 block font-mono text-[11px] leading-snug text-faint">{node.note}</span>
               </button>
               {i < nodes.length - 1 && (
-                <span aria-hidden="true" className="flex shrink-0 items-center justify-center py-0.5 text-faint sm:px-1.5 sm:py-0">
-                  <span className="sm:hidden">↓</span>
-                  <span className="hidden sm:inline">→</span>
+                <span aria-hidden="true" className="flex shrink-0 items-center justify-center py-0.5 text-faint min-[900px]:px-1.5 min-[900px]:py-0">
+                  <span className="min-[900px]:hidden">↓</span>
+                  <span className="hidden min-[900px]:inline">→</span>
                 </span>
               )}
             </li>

@@ -37,7 +37,7 @@ export default function Navbar({ activeId, onOpenPalette }: NavbarProps) {
   }, [open]);
 
   useEffect(() => {
-    const query = window.matchMedia('(min-width: 1024px)');
+    const query = window.matchMedia('(min-width: 1280px)');
     const onChange = () => {
       if (query.matches) setOpen(false);
     };
@@ -53,11 +53,11 @@ export default function Navbar({ activeId, onOpenPalette }: NavbarProps) {
         solid ? 'border-line bg-bg/85 backdrop-blur-md' : 'border-transparent bg-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-1 px-3 sm:px-8">
         <a
           href="#top"
           aria-label={`${profile.name}, back to top`}
-          className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-ink"
+          className="flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-tight text-ink"
         >
           <span
             aria-hidden="true"
@@ -68,7 +68,7 @@ export default function Navbar({ activeId, onOpenPalette }: NavbarProps) {
           {profile.name}
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
           <ul className="flex items-center gap-1">
             {navItems.map((item) => {
               const active = activeId === item.id;
@@ -98,10 +98,10 @@ export default function Navbar({ activeId, onOpenPalette }: NavbarProps) {
             type="button"
             onClick={onOpenPalette}
             aria-label="Open command palette (Ctrl or Command + K)"
-            className="hidden items-center gap-2 rounded-md border border-line px-2 py-1.5 text-xs text-faint transition-colors hover:border-line-strong hover:text-ink xl:flex"
+            className="flex items-center gap-2 rounded-md border border-line px-2 py-1.5 text-xs text-faint transition-colors hover:border-line-strong hover:text-ink"
           >
             <SearchIcon className="h-3.5 w-3.5" />
-            <kbd className="font-mono">Ctrl K</kbd>
+            <kbd className="hidden font-mono xl:block">Ctrl K</kbd>
           </button>
           <ThemeToggle />
           <a
@@ -132,29 +132,11 @@ export default function Navbar({ activeId, onOpenPalette }: NavbarProps) {
           </a>
         </nav>
 
-        <div className="flex items-center gap-1 lg:hidden">
+        <div className="flex shrink-0 items-center gap-1 xl:hidden">
           <ThemeToggle />
-          <button type="button" onClick={onOpenPalette} aria-label="Open command palette" className={iconLink}>
+          <button type="button" onClick={() => { setOpen(false); onOpenPalette(); }} aria-label="Open command palette" className={iconLink}>
             <SearchIcon className="h-5 w-5" />
           </button>
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub profile (opens in a new tab)"
-            className={iconLink}
-          >
-            <GitHubIcon />
-          </a>
-          <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn profile (opens in a new tab)"
-            className={iconLink}
-          >
-            <LinkedInIcon />
-          </a>
           <button
             ref={toggleRef}
             type="button"
@@ -177,7 +159,7 @@ export default function Navbar({ activeId, onOpenPalette }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="border-t border-line lg:hidden"
+            className="mobile-menu overflow-y-auto overscroll-contain border-t border-line bg-bg xl:hidden"
           >
             <nav aria-label="Mobile">
               <ul className="mx-auto max-w-6xl px-5 py-3 sm:px-8">
@@ -200,6 +182,26 @@ export default function Navbar({ activeId, onOpenPalette }: NavbarProps) {
                   );
                 })}
               </ul>
+              <div className="flex items-center gap-2 border-t border-line px-5 py-2 sm:px-8">
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile (opens in a new tab)"
+                  className={iconLink}
+                >
+                  <GitHubIcon />
+                </a>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile (opens in a new tab)"
+                  className={iconLink}
+                >
+                  <LinkedInIcon />
+                </a>
+              </div>
             </nav>
           </motion.div>
         )}

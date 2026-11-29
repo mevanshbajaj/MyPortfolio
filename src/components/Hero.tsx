@@ -23,11 +23,15 @@ export default function Hero() {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden pb-20 pt-28 sm:pb-28 sm:pt-36 lg:pt-40"
+      className="relative isolate overflow-hidden pb-16 pt-24 sm:pb-28 sm:pt-36 lg:pt-40"
     >
       <HeroBackground />
 
+<<<<<<< HEAD
       <div className="mx-auto grid grid-cols-1 w-full max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10">
+=======
+      <div className="mx-auto grid grid-cols-1 w-full max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10">
+>>>>>>> 2ce190a (responsive)
         <motion.div variants={container} initial="hidden" animate="show">
           <motion.div variants={item} className="flex flex-wrap items-center gap-4 sm:gap-5">
             <div className="relative shrink-0">
@@ -59,7 +63,7 @@ export default function Hero() {
           <motion.h1
             id="hero-title"
             variants={item}
-            className="mt-6 bg-gradient-to-b from-heading via-ink to-ink/60 bg-clip-text pb-1 text-5xl font-semibold leading-[1.05] tracking-tight text-transparent sm:text-7xl lg:text-[5rem]"
+            className="mt-6 bg-gradient-to-b from-heading via-ink to-ink/60 bg-clip-text pb-1 text-[clamp(2.75rem,8vw,5rem)] font-semibold leading-[1.05] tracking-tight text-transparent"
           >
             {profile.name}
           </motion.h1>
@@ -92,7 +96,7 @@ export default function Hero() {
             ))}
           </motion.ul>
 
-          <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-3">
+          <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3 max-[399px]:grid max-[399px]:grid-cols-1">
             <Button href="#projects" variant="primary">
               View Projects
               <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -100,7 +104,11 @@ export default function Hero() {
             <Button href={profile.resumeUrl} download variant="secondary" icon={<DownloadIcon />}>
               Download resume
             </Button>
+<<<<<<< HEAD
             <div className="flex flex-wrap items-center gap-1">
+=======
+            <div className="flex flex-wrap items-center gap-1 max-[399px]:justify-between max-[399px]:[&_a]:px-1.5">
+>>>>>>> 2ce190a (responsive)
               <Button href={profile.github} external variant="ghost" icon={<GitHubIcon className="h-4 w-4" />}>
                 GitHub
               </Button>

@@ -47,14 +47,15 @@ export default function DevTerminal() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const latest = entries[entries.length - 1];
-  const typing = revealed < latest.text.length;
+  const outputLength = latest?.text.length ?? 0;
+  const typing = revealed < outputLength;
 
   // Typing effect for the newest output.
   useEffect(() => {
     if (!typing) return;
-    const timer = window.setInterval(() => setRevealed((r) => Math.min(r + CHARS_PER_TICK, latest.text.length)), TICK_MS);
+    const timer = window.setInterval(() => setRevealed((r) => Math.min(r + CHARS_PER_TICK, outputLength)), TICK_MS);
     return () => window.clearInterval(timer);
-  }, [typing, latest.text.length]);
+  }, [typing, outputLength]);
 
   // Keep the newest line in view (inside the terminal only, never scrolling the page).
   useEffect(() => {
@@ -166,7 +167,7 @@ export default function DevTerminal() {
             role="log"
             aria-live="polite"
             aria-label="Terminal output"
-            className="h-72 overflow-y-auto px-4 py-4 font-mono text-[13px] leading-relaxed text-mute sm:h-80 sm:px-5"
+            className="h-72 max-h-[58svh] break-words overflow-y-auto px-4 py-4 font-mono text-[13px] leading-relaxed text-mute sm:h-80 sm:px-5"
           >
             {entries.map((entry, i) => {
               const isLatest = i === entries.length - 1;

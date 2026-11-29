@@ -59,7 +59,11 @@ function ContributionGraph() {
       {state.status === 'error' && <Unavailable error={state.error} />}
       {state.status === 'ready' && (
         <>
+<<<<<<< HEAD
           <div className="max-w-full overflow-x-auto overscroll-x-contain pb-2 [-webkit-overflow-scrolling:touch]">
+=======
+          <div role="region" aria-label="Contribution calendar" tabIndex={0} className="overflow-x-auto pb-2">
+>>>>>>> 2ce190a (responsive)
             <div
               role="img"
               aria-label={`${state.data.total} contributions on GitHub in the last year`}
@@ -187,7 +191,7 @@ function Activity({ events }: { events: GitHubEvent[] }) {
       {items.map((item) => (
         <li key={item.id} className="flex items-start gap-3 text-sm">
           <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-          <span className="min-w-0 text-mute">
+          <span className="min-w-0 break-words text-mute">
             {item.text} <span className="font-mono text-[13px] text-ink">{item.repo}</span>
             <span className="block text-xs text-faint">{relativeTime(item.date)}</span>
           </span>
@@ -215,7 +219,11 @@ export default function GitHubActivity() {
       title="Open-source footprint"
       description="Live data from the public GitHub API: repositories, languages and recent activity."
     >
+<<<<<<< HEAD
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 [&>*]:min-w-0">
+=======
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+>>>>>>> 2ce190a (responsive)
         <Reveal className="h-full">
           <Card title="Profile" className="h-full">
             {profileState.status === 'loading' && <Skeleton className="h-24 w-full" />}
@@ -260,7 +268,11 @@ export default function GitHubActivity() {
       {reposState.status === 'error' && <Unavailable error={reposState.error} />}
       {reposState.status === 'ready' && featured.length === 0 && <p className="text-sm text-mute">No public repositories to show.</p>}
       {featured.length > 0 && (
+<<<<<<< HEAD
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 [&>li]:min-w-0">
+=======
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+>>>>>>> 2ce190a (responsive)
           {featured.map((repo, i) => (
             <li key={repo.id}>
               <Reveal delay={Math.min(i * 0.05, 0.2)} className="h-full">

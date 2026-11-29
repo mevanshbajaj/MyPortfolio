@@ -62,7 +62,7 @@ export default function About() {
             <h3 className="font-mono text-xs uppercase tracking-wider text-faint">At a glance</h3>
             <dl className="mt-3 divide-y divide-line">
               {facts.map((fact) => (
-                <div key={fact.term} className="grid grid-cols-[6.5rem_1fr] gap-3 py-3 text-sm">
+                <div key={fact.term} className="grid grid-cols-1 gap-1 min-[380px]:grid-cols-[6.5rem_minmax(0,1fr)] min-[380px]:gap-3 py-3 text-sm">
                   <dt className="text-faint">{fact.term}</dt>
                   <dd className="text-ink">{fact.value}</dd>
                 </div>

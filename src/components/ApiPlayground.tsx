@@ -112,7 +112,7 @@ export default function ApiPlayground() {
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.35, duration: 0.6, ease: EASE }}
-      className="spotlight w-full max-w-md justify-self-center overflow-hidden rounded-xl border border-line-strong bg-surface/70 backdrop-blur-xl shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)] lg:justify-self-end"
+      className="spotlight min-w-0 w-full lg:max-w-md overflow-hidden rounded-xl border border-line-strong bg-surface/70 backdrop-blur-xl shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)] lg:justify-self-end"
     >
       <div className="border-b border-line p-3">
         <p className="mb-2 px-1 text-xs text-faint">Choose an endpoint to send a request</p>
@@ -149,7 +149,7 @@ export default function ApiPlayground() {
         role="region"
         aria-label={`Response from ${endpoint.path}`}
         tabIndex={0}
-        className="h-72 overflow-auto px-4 py-4 font-mono text-[12.5px] leading-[1.75] sm:text-[13px]"
+        className="h-72 max-h-[60svh] overflow-auto px-4 py-4 font-mono text-[12.5px] leading-[1.75] sm:text-[13px]"
       >
         <pre className="whitespace-pre-wrap break-words">
           <code>
