@@ -46,7 +46,7 @@
 
   html {
     /* Safety net: nothing should ever make the page scroll sideways on a phone. */
-    overflow-x: clip;
+    overflow-x: hidden;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
     scrollbar-gutter: stable;
@@ -54,6 +54,9 @@
 
   body {
     @apply bg-bg font-sans text-ink antialiased;
+    /* iOS/Chrome ignore overflow on <html> alone; this stops them zooming the page out. */
+    overflow-x: hidden;
+    max-width: 100%;
     background-image:
       radial-gradient(60rem 38rem at 88% -8%, rgb(var(--c-accent) / 0.07), transparent 62%),
       radial-gradient(50rem 34rem at -8% 42%, rgb(var(--glow-teal) / 0.045), transparent 62%),
