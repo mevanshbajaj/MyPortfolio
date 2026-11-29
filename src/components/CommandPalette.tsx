@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { navItems, profile } from '../data/profile';
 import { useTheme } from '../hooks/useTheme';
 import { scrollToSection } from '../lib/scroll';
-import { CopyIcon, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, MoonIcon, SearchIcon, SunIcon, TerminalIcon } from './Icons';
+import { CloseIcon, CopyIcon, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, MoonIcon, SearchIcon, SunIcon, TerminalIcon } from './Icons';
 import Modal from './Modal';
 import { leetcode } from '../data/problemSolving';
 
@@ -104,7 +104,7 @@ export default function CommandPalette({ onClose }: { onClose: () => void }) {
       <h2 id="palette-title" className="sr-only">
         Command palette
       </h2>
-      <div className="flex items-center gap-3 border-b border-line px-4">
+      <div className="flex shrink-0 items-center gap-3 border-b border-line px-4">
         <SearchIcon className="h-4 w-4 text-faint" />
         <input
           ref={inputRef}
@@ -120,9 +120,11 @@ export default function CommandPalette({ onClose }: { onClose: () => void }) {
           aria-activedescendant={results[safeIndex] ? `palette-${results[safeIndex].id}` : undefined}
           aria-label="Search commands"
           placeholder="Search sections, links and actions…"
-          className="h-12 flex-1 bg-transparent text-sm text-ink placeholder:text-faint focus:outline-none"
+          className="h-12 min-w-0 flex-1 bg-transparent text-sm text-ink placeholder:text-faint focus:outline-none"
         />
-        <kbd className="hidden rounded border border-line-strong px-1.5 py-0.5 font-mono text-[10px] text-faint sm:block">esc</kbd>
+        <button type="button" onClick={onClose} aria-label="Close command palette" className="rounded-md p-2 text-mute hover:text-ink">
+          <CloseIcon className="h-5 w-5" />
+        </button>
       </div>
       <ul ref={listRef} id="palette-list" role="listbox" aria-label="Commands" className="max-h-80 overflow-y-auto p-2">
         {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-mute">No matching commands.</li>}

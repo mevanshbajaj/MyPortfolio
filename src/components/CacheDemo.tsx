@@ -78,16 +78,16 @@ export default function CacheDemo() {
           </button>
         </div>
 
-        <dl className="mt-5 grid grid-cols-3 gap-3 text-center">
-          <div className="rounded-lg border border-line bg-surface2/60 p-3">
+        <dl className="mt-5 grid grid-cols-3 gap-1.5 sm:gap-3 text-center">
+          <div className="rounded-lg border border-line bg-surface2/60 px-1.5 py-3 sm:px-3">
             <dd className={`text-lg font-semibold ${cached ? 'text-accent' : 'text-faint'}`}>{cached ? `${remaining}s` : 'empty'}</dd>
             <dt className="mt-0.5 font-mono text-[11px] text-faint">cache entry</dt>
           </div>
-          <div className="rounded-lg border border-line bg-surface2/60 p-3">
+          <div className="rounded-lg border border-line bg-surface2/60 px-1.5 py-3 sm:px-3">
             <dd className="text-lg font-semibold text-ink">{hits}</dd>
             <dt className="mt-0.5 font-mono text-[11px] text-faint">hits</dt>
           </div>
-          <div className="rounded-lg border border-line bg-surface2/60 p-3">
+          <div className="rounded-lg border border-line bg-surface2/60 px-1.5 py-3 sm:px-3">
             <dd className="text-lg font-semibold text-ink">{misses}</dd>
             <dt className="mt-0.5 font-mono text-[11px] text-faint">misses (DB reads)</dt>
           </div>

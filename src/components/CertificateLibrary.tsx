@@ -96,8 +96,8 @@ export default function CertificateLibrary() {
           </a>
         </div>
 
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <label className="relative block sm:w-72">
+        <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center">
+          <label className="relative block min-w-0 lg:w-72 lg:shrink-0">
             <span className="sr-only">Search certificates</span>
             <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
             <input
@@ -132,7 +132,7 @@ export default function CertificateLibrary() {
         {visible.length === 0 ? (
           <p className="mt-3 rounded-lg border border-line bg-surface px-4 py-6 text-center text-sm text-mute">No certificates match your search.</p>
         ) : (
-          <ul className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((file) => (
               <li key={file.name}>
                 <button
@@ -142,7 +142,7 @@ export default function CertificateLibrary() {
                   className="spotlight group flex h-full w-full items-start gap-3 rounded-lg border border-line bg-surface px-4 py-3 text-left transition duration-200 hover:-translate-y-0.5 hover:border-accent/40"
                 >
                   <AwardIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                  <span className="min-w-0">
+                  <span className="min-w-0 [overflow-wrap:anywhere]">
                     <span className="block text-sm leading-snug text-ink">{file.title}</span>
                     <span className="mt-1 block font-mono text-[11px] text-faint">
                       {file.issuer ? `${file.issuer} · ` : ''}

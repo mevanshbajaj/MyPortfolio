@@ -29,7 +29,7 @@ export default function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="relative border-t border-line/70 py-20 sm:py-28">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <Reveal>
-          <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-6 sm:p-10 lg:p-14">
+          <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-4 min-[400px]:p-6 sm:p-10 lg:p-14">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-32 left-1/2 h-64 w-[560px] max-w-full -translate-x-1/2 rounded-full bg-accent/[0.07] blur-[90px]"
@@ -67,7 +67,7 @@ export default function Contact() {
                 </span>
               </div>
 
-              <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
+              <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
                 <div>
                   <h3 className="text-xl font-semibold tracking-tight text-ink">Send me a message</h3>
                   <p className="mt-2 text-sm leading-relaxed text-mute">
@@ -77,7 +77,7 @@ export default function Contact() {
                 <ContactForm />
               </div>
 
-              <ul className="mt-10 grid gap-3 md:grid-cols-3">
+              <ul className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-3">
                 <li>
                   <a href={`mailto:${profile.email}`} className={cardClass}>
                     <span className="flex min-w-0 items-center gap-3">

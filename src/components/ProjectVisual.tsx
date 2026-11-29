@@ -31,14 +31,14 @@ function Connector() {
 function NodeBox({ node, lead, emphasis = false }: { node: VisualNode; lead?: string; emphasis?: boolean }) {
   return (
     <div
-      className={`flex items-center gap-3 rounded-lg border px-3.5 py-2.5 transition-colors duration-300 ${
+      className={`flex min-w-0 items-center gap-3 rounded-lg border px-2.5 sm:px-3.5 py-2.5 transition-colors duration-300 ${
         emphasis
           ? 'border-accent/40 bg-accent/[0.06]'
           : 'border-line bg-surface group-hover:border-line-strong'
       }`}
     >
       {lead && <span className="font-mono text-[11px] text-accent">{lead}</span>}
-      <div className="min-w-0">
+      <div className="min-w-0 [overflow-wrap:anywhere]">
         <p className="text-sm font-medium text-ink">{node.label}</p>
         <p className="text-xs leading-snug text-faint">{node.note}</p>
       </div>

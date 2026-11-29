@@ -44,13 +44,18 @@
     color-scheme: light;
   }
 
-  html {
+html {
+    overflow-x: hidden; /* iOS/Chrome ignore overflow on <html> alone; this stops them zooming the page out. */
+    -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
     scrollbar-gutter: stable;
-  }
+}
 
   body {
     @apply bg-bg font-sans text-ink antialiased;
+    /* iOS/Chrome ignore overflow on <html> alone; this stops them zooming the page out. */
+    overflow-x: hidden;
+    max-width: 100%;
     background-image:
       radial-gradient(60rem 38rem at 88% -8%, rgb(var(--c-accent) / 0.07), transparent 62%),
       radial-gradient(50rem 34rem at -8% 42%, rgb(var(--glow-teal) / 0.045), transparent 62%),
@@ -75,10 +80,44 @@
   }
 }
 
+/* Keep the last menu item reachable in landscape, including with browser chrome visible. */
+.mobile-menu {
+  max-height: calc(100vh - 4rem - 1px);
+  max-height: calc(100dvh - 4rem - 1px);
+}
+
+@media (min-height: 32rem) {
+  .project-dialog {
+    max-height: min(92vh, 100%);
+    overflow: hidden;
+  }
+
+  .project-dialog-body {
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+
+@media (pointer: coarse) {
+  button, header nav a, a.group.inline-flex {
+    min-height: 44px;
+  }
+
+  header button, header a[aria-label] {
+    min-width: 44px;
+  }
+
+  /* Keep touch browsers from zooming the page when a text field receives focus. */
+  :root input:not([type='checkbox']), :root textarea {
+    font-size: max(16px, 1rem);
+  }
+}
+
 /* ---------- Hero background: static grid + travelling "packets" ---------- */
 .hero-field {
   position: absolute;
   inset: 0;
+  overflow: hidden; /* added to prevent packets from overflowing the hero section */
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 25%, transparent 78%);
   mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 25%, transparent 78%);
 }

@@ -44,7 +44,7 @@ export default function FlowSimulator({ label, steps, scenarios, className = '' 
       setProgress(steps.length);
       return;
     }
-    if (paused) return;
+    if (paused && !manual) return;
     // After the user picks a scenario, play it once and stop instead of cycling.
     if (manual && done) return;
     const timer = window.setTimeout(
@@ -71,8 +71,8 @@ export default function FlowSimulator({ label, steps, scenarios, className = '' 
   return (
     <figure
       aria-label={label}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onPointerEnter={(event) => setPaused(event.pointerType === 'mouse')}
+      onPointerLeave={() => setPaused(false)}
       className={`w-full overflow-hidden rounded-xl border border-line-strong bg-surface/90 ${className}`}
     >
       <div role="tablist" aria-label={`${label}: scenarios`} className="flex flex-wrap gap-1 border-b border-line p-2">
@@ -92,10 +92,10 @@ export default function FlowSimulator({ label, steps, scenarios, className = '' 
         ))}
       </div>
 
-      <div className="flex items-center justify-between gap-3 px-4 pt-4 font-mono text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 pt-4 font-mono text-xs">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="rounded bg-accent/15 px-1.5 py-0.5 font-semibold text-accent">{scenario.method}</span>
-          <span className="truncate text-mute">{scenario.path}</span>
+          <span className="break-all text-mute">{scenario.path}</span>
         </div>
         <span className={`shrink-0 font-semibold transition-opacity duration-300 ${tone} ${done ? 'opacity-100' : 'opacity-30'}`}>
           {done ? scenario.status : 'pending'}

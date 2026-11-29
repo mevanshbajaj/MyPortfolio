@@ -12,7 +12,7 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Social links">
-          <ul className="flex items-center gap-6 text-sm">
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
             <li>
               <a href={profile.github} target="_blank" rel="noopener noreferrer" className={link}>
                 GitHub

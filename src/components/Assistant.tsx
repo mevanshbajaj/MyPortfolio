@@ -84,7 +84,7 @@ export default function Assistant() {
             {messages.map((m, i) => (
               <div key={i} className={m.role === 'user' ? 'flex justify-end' : 'flex justify-start'}>
                 <p
-                  className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${
+                  className={`max-w-[85%] break-words whitespace-pre-wrap rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${
                     m.role === 'user' ? 'bg-accent text-on-accent' : 'border border-line bg-surface2 text-ink'
                   }`}
                 >
