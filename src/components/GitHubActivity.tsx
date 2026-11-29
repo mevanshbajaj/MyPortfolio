@@ -26,7 +26,7 @@ const levelClass = ['bg-line-strong/60', 'bg-accent/25', 'bg-accent/45', 'bg-acc
 
 function Card({ title, children, className = '' }: { title: string; children: ReactNode; className?: string }) {
   return (
-    <div className={`spotlight min-w-0 max-w-full rounded-xl border border-line bg-surface p-5 sm:p-6 ${className}`}>
+    <div className={`spotlight rounded-xl border border-line bg-surface p-5 sm:p-6 ${className}`}>
       <h3 className="font-mono text-xs uppercase tracking-wider text-faint">{title}</h3>
       <div className="mt-4">{children}</div>
     </div>
@@ -59,11 +59,11 @@ function ContributionGraph() {
       {state.status === 'error' && <Unavailable error={state.error} />}
       {state.status === 'ready' && (
         <>
-          <div role="region" aria-label="Contribution calendar" tabIndex={0} className="max-w-full overflow-x-auto overscroll-x-contain pb-2 [-webkit-overflow-scrolling:touch]">
+          <div className="overflow-x-auto pb-2">
             <div
               role="img"
               aria-label={`${state.data.total} contributions on GitHub in the last year`}
-              className="grid w-max grid-flow-col grid-rows-7 gap-[3px]"
+              className="w-full min-w-0 max-w-full overflow-x-auto overscroll-x-contain pb-2 [contain:inline-size] [-webkit-overflow-scrolling:touch]"
             >
               {state.data.weeks.map((week, w) =>
                 Array.from({ length: 7 }, (_, d) => {
@@ -93,7 +93,7 @@ function ContributionGraph() {
               More
             </span>
           </p>
-          <p className="mt-1 text-[11px] text-faint">Contribution data via the community service github-contributions-api.jogruber.de.</p>
+          <p className="mt-1 break-words text-[11px] text-faint">Contribution data via the community service github-contributions-api.jogruber.de.</p>
         </>
       )}
     </Card>
@@ -187,7 +187,7 @@ function Activity({ events }: { events: GitHubEvent[] }) {
       {items.map((item) => (
         <li key={item.id} className="flex items-start gap-3 text-sm">
           <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-          <span className="min-w-0 break-words text-mute">
+          <span className="min-w-0 text-mute">
             {item.text} <span className="font-mono text-[13px] text-ink">{item.repo}</span>
             <span className="block text-xs text-faint">{relativeTime(item.date)}</span>
           </span>
@@ -215,7 +215,7 @@ export default function GitHubActivity() {
       title="Open-source footprint"
       description="Live data from the public GitHub API: repositories, languages and recent activity."
     >
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 [&>*]:min-w-0">
+      <div className="grid  w-full min-w-0 max-w-full  grid-cols-1 gap-4 lg:grid-cols-3 [&>*]:min-w-0">
         <Reveal className="h-full">
           <Card title="Profile" className="h-full">
             {profileState.status === 'loading' && <Skeleton className="h-24 w-full" />}
@@ -249,7 +249,7 @@ export default function GitHubActivity() {
 
       <h3 className="mb-4 mt-10 text-xl font-semibold tracking-tight text-ink">Recently updated repositories</h3>
       {reposState.status === 'loading' && (
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading repositories">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading repositories">
           {[0, 1, 2].map((i) => (
             <li key={i}>
               <Skeleton className="h-32 w-full" />
@@ -260,7 +260,7 @@ export default function GitHubActivity() {
       {reposState.status === 'error' && <Unavailable error={reposState.error} />}
       {reposState.status === 'ready' && featured.length === 0 && <p className="text-sm text-mute">No public repositories to show.</p>}
       {featured.length > 0 && (
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 [&>li]:min-w-0">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((repo, i) => (
             <li key={repo.id}>
               <Reveal delay={Math.min(i * 0.05, 0.2)} className="h-full">
