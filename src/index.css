@@ -44,11 +44,12 @@
     color-scheme: light;
   }
 
-  html {
+html {
+    overflow-x: hidden; /* iOS/Chrome ignore overflow on <html> alone; this stops them zooming the page out. */
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
     scrollbar-gutter: stable;
-  }
+}
 
   body {
     @apply bg-bg font-sans text-ink antialiased;
@@ -116,6 +117,7 @@
 .hero-field {
   position: absolute;
   inset: 0;
+  overflow: hidden; /* added to prevent packets from overflowing the hero section */
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 25%, transparent 78%);
   mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 25%, transparent 78%);
 }
